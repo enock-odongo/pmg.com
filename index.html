@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moi University Peer Mentorship Program | Network Engineering & Cybersecurity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* ================================
+           COLOR PALETTE & ROOT VARIABLES
+        ================================ */
+        :root {
+            --deep-navy: #001f3f;
+            --dark-charcoal: #333333;
+            --cyber-teal: #39cccc;
+            --steel-gray: #cccccc;
+            --gold-accent: #d4af37;
+            --white: #ffffff;
+            --black: #000000;
+        }
+
+        /* ================================
+           RESET & BASE STYLES
+        ================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-navy);
+            color: var(--white);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ================================
+           HEADER & NAVIGATION
+        ================================ */
+        .header {
+            background-color: rgba(0, 31, 63, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.4s ease;
+        }
+
+        .header.scrolled {
+            background-color: rgba(0, 31, 63, 1);
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--gold-accent);
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 12px;
+            box-shadow: 0 0 15px var(--gold-accent);
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-list a {
+            color: var(--white);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-list a:hover {
+            color: var(--gold-accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        /* ================================
+           HERO SECTION
+        ================================ */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(to bottom, var(--deep-navy), var(--dark-charcoal));
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 900px;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1.2s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease 0.4s;
+            animation-fill-mode: both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn.primary {
+            background: var(--gold-accent);
+            color: var(--deep-navy);
+        }
+
+        .btn.secondary {
+            background: var(--cyber-teal);
+            color: var(--white);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .icon-bg {
+            position: absolute;
+            font-size: 12rem;
+            color: rgba(255, 255, 255, 0.08);
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .icon-bg:nth-child(1) { top: 15%; left: 8%; }
+        .icon-bg:nth-child(2) { top: 45%; right: 10%; }
+        .icon-bg:nth-child(3) { bottom: 15%; left: 45%; }
+
+        /* ================================
+           SECTIONS GENERAL
+        ================================ */
+        section {
+            padding: 80px 0;
+        }
+
+        section h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--gold-accent);
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background: var(--cyber-teal);
+            display: block;
+            margin: 15px auto 0;
+        }
+
+        /* About */
+        .about p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+
+        .about-images {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .about-images img {
+            transition: transform 0.4s ease;
+        }
+
+        .about-images img:hover {
+            transform: scale(1.08);
+        }
+
+        /* Topics */
+        .topic-card {
+            background: rgba(51, 51, 51, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            perspective: 1000px;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .topic-card img {
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .topic-card h3 {
+            margin: 20px 0 10px;
+            color: var(--gold-accent);
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.1);
+        }
+
+        .gallery-grid img.zoomed {
+            transform: scale(1.5);
+            z-index: 100;
+            position: relative;
+        }
+
+        /* Benefits */
+        .benefit-item {
+            background: rgba(51, 51, 51, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s ease;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .benefit-item i {
+            font-size: 3.5rem;
+            color: var(--cyber-teal);
+            margin-bottom: 20px;
+        }
+
+        .benefit-item h3 {
+            color: var(--gold-accent);
+            margin-bottom: 15px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(51, 51, 51, 0.6);
+            padding: 40px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background: var(--dark-charcoal);
+            border: 1px solid var(--steel-gray);
+            border-radius: 6px;
+            color: var(--white);
+            font-family: inherit;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 14px;
+            background: var(--gold-accent);
+            color: var(--deep-navy);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background: var(--cyber-teal);
+            color: var(--white);
+        }
+
+        .social-icons {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .social-icons a {
+            font-size: 1.8rem;
+            margin: 0 15px;
+            color: var(--white);
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--gold-accent);
+        }
+
+        /* ================================
+           FOOTER
+        ================================ */
+        .footer {
+            background: var(--dark-charcoal);
+            padding: 80px 0 30px;
+            color: var(--steel-gray);
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer h3 {
+            color: var(--gold-accent);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer ul li a {
+            color: var(--steel-gray);
+            transition: color 0.3s ease;
+        }
+
+        .footer ul li a:hover {
+            color: var(--gold-accent);
+        }
+
+        .footer ul li i {
+            color: var(--cyber-teal);
+            margin-right: 10px;
+        }
+
+        .footer-copyright {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--steel-gray);
+        }
+
+        /* ================================
+           ANIMATIONS
+        ================================ */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* ================================
+           RESPONSIVE DESIGN (Mobile-first)
+        ================================ */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            section h2 { font-size: 2.4rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-list {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--deep-navy);
+                flex-direction: column;
+                padding: 20px;
+                display: none;
+            }
+
+            .nav-list.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo span { display: none; }
+            .logo-img { width: 50px; height: 50px; }
+            section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Program Logo" class="logo-img">
+                <span>Peer Mentorship Program</span>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#topics">Topics</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Peer Mentorship Program<br>in Network Engineering & Cybersecurity</h1>
+            <p>Empowering Moi University IT & Computer Science students with CCNA-inspired foundations for technical excellence, discipline and secure digital futures.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn primary">Send a Message</a>
+                <a href="#topics" class="btn secondary">Explore Topics</a>
+            </div>
+        </div>
+        <i class="fas fa-network-wired icon-bg"></i>
+        <i class="fas fa-shield-alt icon-bg"></i>
+        <i class="fas fa-lock icon-bg"></i>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container">
+        <h2>About the Program</h2>
+        <p>The Moi University Peer Mentorship Program is a student-led initiative dedicated to bridging the gap between academic theory and real-world practice in Network Engineering and Cybersecurity.</p>
+        <p>We target IT & Computer Science students, from beginners to aspiring professionals, fostering a culture of collaboration, discipline, technical mastery and ethical cybersecurity practices.</p>
+        <div class="about-images">
+            <img src="images/team.png" alt="Mentorship Session">
+            <img src="https://placehold.co/600x400?text=Team+Collaboration" alt="Team Collaboration">
+            <img src="images/net.jpeg" alt="Lab Practice">
+        </div>
+    </section>
+
+    <!-- TOPICS -->
+    <section id="topics" style="background: var(--deep-navy);">
+        <div class="container">
+            <h2>Covered Topics</h2>
+            <div class="grid">
+                <div class="topic-card">
+                    <img src="images/topology.png" alt="Networking Fundamentals">
+                    <h3>Networking Fundamentals</h3>
+                    <p>Basic concepts, devices and network topologies.</p>
+                </div>
+                <div class="topic-card">
+                    <img src="images/tcp.png" alt="OSI & TCP/IP Models">
+                    <h3>OSI & TCP/IP Models</h3>
+                    <p>Layered architectures and protocol suites.</p>
+                </div>
+                <div class="topic-card">
+                    <img src="images/ipv4.jpeg" alt="IP Addressing & Subnetting">
+                    <h3>IP Addressing & Subnetting</h3>
+                    <p>IPv4, subnetting and calculations.</p>
+                </div>
+                <div class="topic-card">
+                    <img src="images/vlans.png" alt="Switching & VLANs">
+                    <h3>Switching Concepts & VLANs</h3>
+                    <p>Switches, VLANs and network segmentation.</p>
+                </div>
+                <div class="topic-card">
+                    <img src="images/routing.jpeg" alt="Routing Protocols">
+                    <h3>Routing Concepts & Protocols</h3>
+                    <p>Static/dynamic routing, OSPF, BGP.</p>
+                </div>
+                <div class="topic-card">
+                    <img src="images/wireless.png" alt="Wireless Networking">
+                    <h3>Wireless Networking</h3>
+                    <p>Wi-Fi standards and secure implementation.</p>
+                </div>
+                <div class="topic-card">
+                    <img src="images/services.jpeg" alt="Network Services">
+                    <h3>Network Services (DHCP, DNS, NAT)</h3>
+                    <p>Essential services configuration.</p>
+                </div>
+                <div class="topic-card">
+                    <img src="images/security.jpeg" alt="Security Fundamentals">
+                    <h3>Network Security Fundamentals</h3>
+                    <p>Core principles of network protection.</p>
+                </div>
+                <div class="topic-card">
+                    <img src="images/firewall.png" alt="Firewalls & VPNs">
+                    <h3>Firewalls, VPNs & Access Control</h3>
+                    <p>Security devices and remote access.</p>
+                </div>
+                <div class="topic-card">
+                    <img src="images/attacks.jpeg" alt="Threats & Mitigation">
+                    <h3>Threats, Attacks & Mitigation</h3>
+                    <p>Common cyber threats and defenses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="container">
+        <h2>Real Devices Conceptualized</h2>
+        <div class="gallery-grid">
+            <img src="images/R1.jpeg" alt="Event">
+            <img src="images/R2.jpeg" alt="Lab Session">
+            <img src="images/L2-SW1.jpeg" alt="Group Discussion">
+            <img src="images/L3-SW1.jpeg" alt="Mentorship">
+            <img src="images/dell2.jpeg" alt="Training">
+            <img src="images/F5 Load Balancer.jpeg" alt="Team Activity">
+            <img src="images/FortiGate.jpeg" alt="Workshop">
+            <img src="images/AP1.jpeg" alt="Graduation">
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section id="benefits" style="background: var(--deep-navy);">
+        <div class="container">
+            <h2>Benefits Gained</h2>
+            <div class="grid">
+                <div class="benefit-item">
+                    <i class="fas fa-tools"></i>
+                    <h3>Practical Skills</h3>
+                    <p>Master hands-on networking and security tools inspired by CCNA.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Career Readiness</h3>
+                    <p>Prepare for certifications and professional roles.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>Confidence Building</h3>
+                    <p>Grow through peer guidance and real challenges.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-globe"></i>
+                    <h3>Real-World Exposure</h3>
+                    <p>Apply knowledge in labs and projects.</p>
+                </div>
+            </div>
+            <img src="https://placehold.co/1000x500?text=Join+the+Elite+Community" alt="Join Us" style="margin-top: 50px;">
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container">
+        <h2>Contact</h2>
+        <form class="contact-form">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+
+            <label for="interest">Area of Interest</label>
+            <select id="interest">
+                <option>Networking Fundamentals</option>
+                <option>Cybersecurity</option>
+                <option>Both</option>
+            </select>
+
+            <label for="message">Message / Motivation</label>
+            <textarea id="message" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <p style="margin-top: 20px;">Email: odongoenock4@gmail.com</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-summary">
+                <h3>Program Summary</h3>
+                <p>The Moi University Peer Mentorship Program bridges academic knowledge with real-world Network Engineering and Cybersecurity skills. Inspired by CCNA and security foundations, we cultivate discipline, collaboration, and ethical expertise.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About the Program</a></li>
+                    <li><a href="#topics">Covered Topics</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#contact">Contact / Join</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-values">
+                <h3>Core Values & Mission</h3>
+                <ul>
+                    <li><i class="fas fa-hands-helping"></i> Collaboration</li>
+                    <li><i class="fas fa-chart-line"></i> Technical Growth</li>
+                    <li><i class="fas fa-shield-alt"></i> Ethical Cybersecurity</li>
+                    <li><i class="fas fa-user-check"></i> Discipline</li>
+                </ul>
+                <p><strong>Mission:</strong> To inspire and equip students for elite careers in networking and security.</p>
+            </div>
+
+            <div class="footer-social">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+                <p>Email: odongoenock4@gmail.com</p>
+            </div>
+
+            <div class="footer-copyright">
+                <p>&copy; 2025 Moi University Peer Mentorship Program in Network Engineering & Cybersecurity. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navList = document.querySelector('.nav-list');
+
+        menuToggle.addEventListener('click', () => {
+            navList.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close menu when link clicked (mobile)
+        document.querySelectorAll('.nav-list a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+                menuToggle.querySelector('i').classList.add('fa-bars');
+                menuToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('.header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Simple form submission alert
+        const form = document.querySelector('.contact-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you! Your application has been submitted. We will contact you soon.');
+            form.reset();
+        });
+
+        // Gallery image zoom
+        document.querySelectorAll('.gallery-grid img').forEach(img => {
+            img.addEventListener('click', () => {
+                img.classList.toggle('zoomed');
+            });
+        });
+
+        // 3D card tilt effect
+        document.querySelectorAll('.topic-card, .benefit-item').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `rotateY(${x * 20}deg) rotateX(${y * -20}deg) translateZ(20px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateY(0) rotateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>
